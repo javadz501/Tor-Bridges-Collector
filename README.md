@@ -1,6 +1,6 @@
 ## If you find this helpful, don't forget to ⭐ it
 
-_Last updated: 2026-12-03 00:57 UTC_
+_Last updated: 2026-12-04 03:32 UTC_
 
 This repository automatically collects, checks reachability, and archives Tor bridges. A GitHub Action runs daily at 02:30 UTC to fetch new bridges from the official Tor Project.
 
@@ -10,8 +10,8 @@ These lists contain bridges that passed a transport-level reachability check. A 
 | Transport | IPv4 (Tested) | Count | IPv6 (Tested) | Count |
 | :--- | :--- | :--- | :--- | :--- |
 | **obfs4** | [obfs4_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/obfs4_tested.txt) | **496** | [obfs4_ipv6_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/obfs4_ipv6_tested.txt) | **363** |
-| **WebTunnel** | [webtunnel_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_tested.txt) | **202** | [webtunnel_ipv6_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_ipv6_tested.txt) | **91** |
-| **Vanilla** | [vanilla_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_tested.txt) | **499** | [vanilla_ipv6_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_ipv6_tested.txt) | **77** |
+| **WebTunnel** | [webtunnel_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_tested.txt) | **195** | [webtunnel_ipv6_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_ipv6_tested.txt) | **91** |
+| **Vanilla** | [vanilla_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_tested.txt) | **500** | [vanilla_ipv6_tested.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_ipv6_tested.txt) | **77** |
 
 ### Fresh Bridges (Last 72 Hours)
 Bridges discovered within the last 3 days.
@@ -20,7 +20,7 @@ Bridges discovered within the last 3 days.
 | :--- | :--- | :--- | :--- | :--- |
 | **obfs4** | [obfs4_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/obfs4_72h.txt) | **2** | [obfs4_ipv6_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/obfs4_ipv6_72h.txt) | **2** |
 | **WebTunnel** | [webtunnel_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_72h.txt) | **2** | [webtunnel_ipv6_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/webtunnel_ipv6_72h.txt) | **2** |
-| **Vanilla** | [vanilla_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_72h.txt) | **3** | [vanilla_ipv6_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_ipv6_72h.txt) | **2** |
+| **Vanilla** | [vanilla_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_72h.txt) | **4** | [vanilla_ipv6_72h.txt](https://raw.githubusercontent.com/javadz501/Tor-Bridges-Collector/refs/heads/main/bridge/vanilla_ipv6_72h.txt) | **1** |
 
 ### Full Archive (Since 2026-01-30)
 History of all collected bridges. First-seen timestamps are retained indefinitely.
