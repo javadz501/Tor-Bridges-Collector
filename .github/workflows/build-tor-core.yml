@@ -43,6 +43,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install native build dependencies
         run: |
@@ -110,6 +112,7 @@ jobs:
                 \;
             fi
           done
+          tar -czf dist/THIRD_PARTY_LICENSES.tar.gz -C dist licenses
 
           {
             echo "Upstream repository: https://github.com/guardianproject/tor-android"
