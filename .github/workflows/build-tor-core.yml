@@ -104,9 +104,9 @@ jobs:
           cp tor-android/LICENSE dist/licenses/GUARDIAN-PROJECT-LICENSE.txt
           for component in tor openssl libevent zlib zstd; do
             if [ -d "tor-android/external/$component" ]; then
-              find "tor-android/external/$component" -maxdepth 2 -type f \\
-                \( -iname "license" -o -iname "license.*" -o -iname "copying*" \) \\
-                -exec cp --parents {} dist/licenses/ \\
+              find "tor-android/external/$component" -maxdepth 2 -type f \
+                \( -iname "license" -o -iname "license.*" -o -iname "copying*" \) \
+                -exec cp --parents {} dist/licenses/ \
                 \;
             fi
           done
