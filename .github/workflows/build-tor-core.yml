@@ -95,7 +95,22 @@ jobs:
             cp "$source_file" "dist/libtor-$abi.so"
           done
 
-          sha256sum dist/libtor-*.so > dist/SHA256SUMS.txt
+          (
+            cd dist
+            sha256sum libtor-arm64-v8a.so libtor-armeabi-v7a.so > SHA256SUMS.txt
+          )
+
+          mkdir -p dist/licenses
+          cp tor-android/LICENSE dist/licenses/GUARDIAN-PROJECT-LICENSE.txt
+          for component in tor openssl libevent zlib zstd; do
+            if [ -d "tor-android/external/$component" ]; then
+              find "tor-android/external/$component" -maxdepth 2 -type f \\
+                \\( -iname "license" -o -iname "license.*" -o -iname "copying*" \\) \\
+                -exec cp --parents {} dist/licenses/ \\
+                \\;
+            fi
+          done
+
           {
             echo "Upstream repository: https://github.com/guardianproject/tor-android"
             echo "Upstream commit: a4a1e7d89a4f0c3626f00107127bd20bfea6029f"
