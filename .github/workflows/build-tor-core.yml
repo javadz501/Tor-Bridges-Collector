@@ -1,0 +1,120 @@
+name: Build Tor Core for Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag for the Tor Core binaries"
+        required: true
+        default: "tor-core-0.4.9.18.1"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tor-core-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build libtor.so
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout collector repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Guardian Project source
+        uses: actions/checkout@v4
+        with:
+          repository: guardianproject/tor-android
+          ref: a4a1e7d89a4f0c3626f00107127bd20bfea6029f
+          path: tor-android
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf autogen automake autopoint autotools-dev \
+            gettext-base gettext git libtool make patch pkg-config g++ \
+            uidmap libseccomp-dev libscrypt-dev build-essential \
+            ca-certificates po4a libzstd-dev unzip wget
+
+      - name: Install pinned Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "ndk;30.0.16248370" "platforms;android-37.2" "build-tools;37.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+
+      - name: Build Tor for the two required ABIs
+        shell: bash
+        working-directory: tor-android
+        run: |
+          set -euo pipefail
+          git config --global user.email "tor-core-builder@users.noreply.github.com"
+          git config --global user.name "Tor Core Builder"
+          chmod +x ./tor-droid-make.sh ./gradlew
+          ./tor-droid-make.sh fetch -c
+          ./tor-droid-make.sh build -a "arm64-v8a armeabi-v7a"
+
+      - name: Validate and package native libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          mkdir -p dist
+
+          for abi in arm64-v8a armeabi-v7a; do
+            source_file="tor-android/external/lib/$abi/libtor.so"
+            test -s "$source_file"
+            "$NDK_BIN/llvm-readelf" -h "$source_file"
+            case "$abi" in
+              arm64-v8a)
+                "$NDK_BIN/llvm-readelf" -h "$source_file" | grep -q "AArch64"
+                ;;
+              armeabi-v7a)
+                "$NDK_BIN/llvm-readelf" -h "$source_file" | grep -q "ARM"
+                ;;
+            esac
+            cp "$source_file" "dist/libtor-$abi.so"
+          done
+
+          sha256sum dist/libtor-*.so > dist/SHA256SUMS.txt
+          {
+            echo "Upstream repository: https://github.com/guardianproject/tor-android"
+            echo "Upstream commit: a4a1e7d89a4f0c3626f00107127bd20bfea6029f"
+            echo "Android NDK: 30.0.16248370"
+            echo "ABIs: arm64-v8a, armeabi-v7a"
+            echo "Build command: ./tor-droid-make.sh build -a \"arm64-v8a armeabi-v7a\""
+          } > dist/BUILD-INFO.txt
+
+      - name: Publish Tor Core release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Tor Core ${{ inputs.release_tag }}
+          target_commitish: main
+          draft: false
+          prerelease: false
+          files: |
+            dist/libtor-arm64-v8a.so
+            dist/libtor-armeabi-v7a.so
+            dist/SHA256SUMS.txt
+            dist/BUILD-INFO.txt
+          fail_on_unmatched_files: true
