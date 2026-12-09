@@ -105,9 +105,9 @@ jobs:
           for component in tor openssl libevent zlib zstd; do
             if [ -d "tor-android/external/$component" ]; then
               find "tor-android/external/$component" -maxdepth 2 -type f \\
-                \\( -iname "license" -o -iname "license.*" -o -iname "copying*" \\) \\
+                \( -iname "license" -o -iname "license.*" -o -iname "copying*" \) \\
                 -exec cp --parents {} dist/licenses/ \\
-                \\;
+                \;
             fi
           done
 
@@ -132,4 +132,5 @@ jobs:
             dist/libtor-armeabi-v7a.so
             dist/SHA256SUMS.txt
             dist/BUILD-INFO.txt
+            dist/THIRD_PARTY_LICENSES.tar.gz
           fail_on_unmatched_files: true
